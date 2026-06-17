@@ -1,4 +1,6 @@
-# Cosmic Nexus Infinity
+<img width="1908" height="817" alt="image" src="https://github.com/user-attachments/assets/d10e478d-4761-43b9-9e39-a0efd131f140" />
+
+# Cosmic 
 
 Experiencia 3D avanzada de exploración cósmica construida con Three.js.
 
