@@ -1,0 +1,15 @@
+﻿{
+  "name": "Cosmic Nexus Real Atlas",
+  "version": "1.0",
+  "note": "Catalogo curado para exploracion educativa. Las posiciones y escalas estan comprimidas para navegacion 3D.",
+  "categories": [
+    "planetas enanos",
+    "lunas",
+    "asteroides",
+    "cometas",
+    "estrellas cercanas",
+    "sistemas exoplanetarios",
+    "galaxias del Grupo Local",
+    "galaxias famosas"
+  ]
+}

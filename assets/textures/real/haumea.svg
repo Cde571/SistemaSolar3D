@@ -1,0 +1,23 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1024" viewBox="0 0 2048 1024">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#4b413a"/>
+      <stop offset=".5" stop-color="#d6c8ad"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <filter id="n">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008 0.05" numOctaves="4" seed="7"/>
+      <feColorMatrix type="saturate" values=".7"/>
+      <feBlend mode="multiply" in2="SourceGraphic"/>
+    </filter>
+  </defs>
+  <rect width="2048" height="1024" fill="url(#g)"/>
+  <g opacity=".42" filter="url(#n)">
+    <rect width="2048" height="1024" fill="#d6c8ad"/>
+  </g>
+  <g opacity=".32">
+    <path d="M0 170 C280 115 470 230 760 170 S1330 90 2048 155 V245 C1640 286 1320 250 1040 220 S420 210 0 260Z" fill="#ffffff"/>
+    <path d="M0 500 C350 440 620 590 960 515 S1550 420 2048 520 V610 C1600 660 1360 570 1020 610 S420 600 0 650Z" fill="#4b413a"/>
+    <path d="M0 805 C380 720 600 880 980 790 S1580 710 2048 780 V900 C1580 965 1180 850 850 890 S310 900 0 950Z" fill="#ffffff"/>
+  </g>
+</svg>

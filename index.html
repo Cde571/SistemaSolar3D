@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#02030b" />
+  <meta name="description" content="Experiencia cósmica 3D avanzada con exploración multiescala, física orbital, catálogo estelar, agujeros negros y narrativa interactiva." />
+  <title>Cosmic Nexus Infinity — Universe Experience</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.184.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.184.0/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <section id="scrollIntro" class="scroll-intro" aria-label="Introducción cinematográfica">
+    <div class="intro-curtain"></div>
+    <div class="intro-stars"></div>
+    <div class="intro-content">
+      <div class="intro-kicker">THREE.JS · INTERACTIVE UNIVERSE</div>
+      <div id="introWord" class="intro-word" aria-label="COSMOS">COSM<span>O</span>S</div>
+      <p>Desplázate para atravesar la letra y entrar al universo.</p>
+      <div class="intro-scroll-cue"><i></i><span>SCROLL TO ENTER</span></div>
+    </div>
+    <div class="intro-progress"><span id="introProgress"></span></div>
+    <button id="skipIntro" class="skip-intro">Saltar introducción</button>
+  </section>
+  <div id="app">
+    <div id="viewport" aria-label="Simulación tridimensional del universo"></div>
+    <div class="vignette"></div>
+    <div class="grain"></div>
+
+    <header class="topbar glass">
+      <div class="brand">
+        <div class="brand-orbit" aria-hidden="true"><span></span></div>
+        <div>
+          <small>INTERACTIVE ASTROPHYSICS</small>
+          <h1>Cosmic Nexus Infinity</h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="searchBtn" class="icon-btn" title="Buscar objeto" aria-label="Buscar objeto">⌕</button>
+        <button id="labBtn" class="icon-btn" title="Laboratorio científico" aria-label="Laboratorio científico">⚛</button>
+        <button id="storyBtn" class="icon-btn" title="Historia guiada" aria-label="Historia guiada">◫</button>
+        <button id="captureBtn" class="icon-btn" title="Capturar imagen" aria-label="Capturar imagen">◉</button>
+        <button id="audioBtn" class="icon-btn" title="Activar audio espacial" aria-label="Activar audio espacial">♫</button>
+        <button id="labelsBtn" class="icon-btn active" title="Mostrar u ocultar etiquetas" aria-label="Mostrar u ocultar etiquetas">Aa</button>
+        <button id="qualityBtn" class="text-btn" title="Calidad gráfica">ULTRA</button>
+        <button id="fullscreenBtn" class="icon-btn" title="Pantalla completa" aria-label="Pantalla completa">⛶</button>
+        <span id="vrMount"></span>
+      </div>
+    </header>
+
+    <aside id="infoPanel" class="info-panel glass">
+      <button id="collapseInfo" class="panel-collapse" aria-label="Ocultar panel">‹</button>
+      <div class="era-line"><span id="eraNumber">ERA 01 / 06</span><span id="statusDot"></span></div>
+      <h2 id="eraTitle">El Big Bang</h2>
+      <p id="eraDescription">La expansión inicial transforma un estado extremadamente caliente y denso en un universo en crecimiento.</p>
+      <div class="metrics">
+        <div><span>EDAD CÓSMICA</span><strong id="ageMetric">0 años</strong></div>
+        <div><span>RETROCESO</span><strong id="lookbackMetric">13,8 mil millones</strong></div>
+        <div><span>ESTRUCTURA</span><strong id="structureMetric">Plasma primordial</strong></div>
+        <div><span>VISTA</span><strong id="viewMetric">Universo</strong></div>
+      </div>
+      <div id="selectedCard" class="selected-card hidden">
+        <div class="selected-heading">
+          <div><small id="selectedType">OBJETO CELESTE</small><h3 id="selectedName">Tierra</h3></div>
+          <button id="clearSelection" aria-label="Cerrar información">×</button>
+        </div>
+        <p id="selectedDescription"></p>
+        <div class="selected-actions">
+          <button id="focusSelected">Enfocar</button>
+          <button id="followSelected">Seguir</button>
+        </div>
+      </div>
+    </aside>
+
+    <nav class="camera-dock glass" aria-label="Vistas de cámara">
+      <button data-view="universe" class="active"><span>◉</span><b>Universo</b></button>
+      <button data-view="galaxy"><span>✦</span><b>Galaxia</b></button>
+      <button data-view="solar"><span>☀</span><b>Sistema solar</b></button>
+      <button data-view="earth"><span>⊕</span><b>Tierra</b></button>
+      <button data-view="blackhole"><span>●</span><b>Agujero negro</b></button>
+      <button id="flyBtn"><span>➤</span><b>Vuelo libre</b></button>
+      <button id="tourBtn"><span>▶</span><b>Tour</b></button>
+    </nav>
+
+
+
+    <nav class="scale-rail glass" aria-label="Escala cósmica">
+      <div class="scale-title">ESCALA</div>
+      <button data-scale="universe" class="active"><i></i><span>Universo</span><small>10²⁶ m</small></button>
+      <button data-scale="localgroup"><i></i><span>Grupo Local</span><small>10²² m</small></button>
+      <button data-scale="galaxy"><i></i><span>Vía Láctea</span><small>10²¹ m</small></button>
+      <button data-scale="solar"><i></i><span>Sistema Solar</span><small>10¹³ m</small></button>
+      <button data-scale="earth"><i></i><span>Tierra</span><small>10⁷ m</small></button>
+      <button data-scale="surface"><i></i><span>Órbita baja</span><small>10⁶ m</small></button>
+    </nav>
+
+    <div class="hud glass">
+      <span><b id="fpsValue">60</b> FPS</span>
+      <span><b id="drawValue">0</b> DRAW</span>
+      <span><b id="objectValue">0</b> OBJ</span>
+    </div>
+
+    <section class="timeline glass">
+      <div class="timeline-controls">
+        <button id="playBtn" aria-label="Reproducir">▶</button>
+        <button id="resetBtn" aria-label="Reiniciar">↺</button>
+        <select id="speedSelect" aria-label="Velocidad de reproducción">
+          <option value="0.15">0,5×</option>
+          <option value="0.30" selected>1×</option>
+          <option value="0.60">2×</option>
+          <option value="1.20">4×</option>
+        </select>
+      </div>
+      <div class="timeline-track">
+        <input id="timelineInput" type="range" min="0" max="13.8" value="0" step="0.005" aria-label="Edad del universo" />
+        <div class="timeline-labels"><span>Big Bang</span><span>Primeras estrellas</span><span>Galaxias</span><span>Sistema Solar</span><span>Presente</span></div>
+      </div>
+      <div class="timeline-readout"><strong id="ageReadout">0 años</strong><small>después del Big Bang</small></div>
+    </section>
+
+
+
+    <section id="searchPanel" class="modal-panel search-panel glass hidden" aria-label="Buscador astronómico">
+      <div class="modal-head">
+        <div><small>CATÁLOGO CÓSMICO</small><h2>Buscar destino</h2></div>
+        <button data-close="searchPanel">×</button>
+      </div>
+      <label class="search-box">
+        <span>⌕</span>
+        <input id="searchInput" type="search" autocomplete="off" placeholder="Tierra, Saturno, Sirius, agujero negro…" />
+        <kbd>ESC</kbd>
+      </label>
+      <div id="searchResults" class="search-results"></div>
+    </section>
+
+    <aside id="sciencePanel" class="side-drawer science-panel glass hidden" aria-label="Laboratorio científico">
+      <div class="modal-head">
+        <div><small>SIMULATION LAB</small><h2>Laboratorio orbital</h2></div>
+        <button data-close="sciencePanel">×</button>
+      </div>
+      <div class="lab-section">
+        <h3>Capas científicas</h3>
+        <label class="switch-row"><span><b>Zona habitable</b><small>Región potencial para agua líquida</small></span><input id="habitableToggle" type="checkbox"><i></i></label>
+        <label class="switch-row"><span><b>Campo gravitacional</b><small>Vectores dirigidos hacia el Sol</small></span><input id="gravityToggle" type="checkbox"><i></i></label>
+        <label class="switch-row"><span><b>Vectores orbitales</b><small>Velocidad y dirección instantánea</small></span><input id="vectorsToggle" type="checkbox"><i></i></label>
+        <label class="switch-row"><span><b>Órbitas</b><small>Mostrar trayectorias keplerianas</small></span><input id="orbitsToggle" type="checkbox" checked><i></i></label>
+        <label class="switch-row"><span><b>Calidad automática</b><small>Ajustar efectos según los FPS</small></span><input id="autoQualityToggle" type="checkbox" checked><i></i></label>
+      </div>
+      <div class="lab-section">
+        <h3>Parámetros físicos</h3>
+        <label class="range-row"><span>Masa del Sol <output id="sunMassOutput">1,00 M☉</output></span><input id="sunMassRange" type="range" min="0.35" max="2.5" value="1" step="0.01"></label>
+        <label class="range-row"><span>Velocidad física <output id="physicsSpeedOutput">1×</output></span><input id="physicsSpeedRange" type="range" min="0.1" max="8" value="1" step="0.1"></label>
+        <label class="range-row"><span>Exposición <output id="exposureOutput">1,00</output></span><input id="exposureRange" type="range" min="0.45" max="1.6" value="1" step="0.01"></label>
+      </div>
+      <div class="lab-section probe-section">
+        <h3>Sonda N-body experimental</h3>
+        <p>Integra la gravedad del Sol y de los planetas gigantes en tiempo real.</p>
+        <div class="button-grid">
+          <button id="launchProbeBtn">Lanzar sonda</button>
+          <button id="clearProbeBtn">Eliminar</button>
+        </div>
+        <div class="lab-readout"><span>Velocidad</span><strong id="probeSpeed">—</strong></div>
+        <div class="lab-readout"><span>Distancia al Sol</span><strong id="probeDistance">—</strong></div>
+      </div>
+      <div class="lab-section">
+        <h3>Eventos</h3>
+        <div class="button-grid">
+          <button id="supernovaBtn">Detonar supernova</button>
+          <button id="solarStormBtn">Tormenta solar</button>
+        </div>
+      </div>
+    </aside>
+
+    <aside id="storyPanel" class="side-drawer story-panel glass hidden" aria-label="Historia del universo">
+      <div class="modal-head">
+        <div><small>GUIDED EXPERIENCE</small><h2>Historia del universo</h2></div>
+        <button data-close="storyPanel">×</button>
+      </div>
+      <div class="story-visual"><span id="storyIndex">01</span><div id="storyIcon">✦</div></div>
+      <small id="storyEyebrow">CAPÍTULO 1</small>
+      <h3 id="storyTitle">El comienzo</h3>
+      <p id="storyText"></p>
+      <div class="story-progress"><span id="storyProgress"></span></div>
+      <div class="story-actions"><button id="storyPrev">Anterior</button><button id="storyNext">Siguiente</button></div>
+    </aside>
+
+    <section id="telemetryPanel" class="telemetry-panel glass">
+      <div class="telemetry-title"><span>LIVE TELEMETRY</span><button id="telemetryCollapse">−</button></div>
+      <div class="telemetry-grid">
+        <div><small>ESCALA ACTUAL</small><strong id="scaleTelemetry">Cosmológica</strong></div>
+        <div><small>DISTANCIA CÁMARA</small><strong id="cameraDistanceTelemetry">0 u</strong></div>
+        <div><small>OBJETO SEGUIDO</small><strong id="trackingTelemetry">Ninguno</strong></div>
+        <div><small>MOTOR</small><strong id="engineTelemetry">WebGL 2</strong></div>
+      </div>
+    </section>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+
+    <section id="helpPanel" class="help-panel glass hidden">
+      <button id="closeHelp">×</button>
+      <h2>Controles</h2>
+      <div class="help-grid">
+        <div><kbd>Arrastrar</kbd><span>Orbitar cámara</span></div>
+        <div><kbd>Rueda</kbd><span>Acercar o alejar</span></div>
+        <div><kbd>W A S D</kbd><span>Moverse en vuelo libre</span></div>
+        <div><kbd>R / F</kbd><span>Subir o bajar</span></div>
+        <div><kbd>Espacio</kbd><span>Reproducir o pausar</span></div>
+        <div><kbd>1–5</kbd><span>Cambiar vista</span></div>
+      </div>
+    </section>
+    <button id="helpBtn" class="help-fab" aria-label="Mostrar ayuda">?</button>
+
+    <div id="loadingScreen" class="loading-screen">
+      <div class="loading-core"><i></i><i></i><i></i></div>
+      <h2>Inicializando el Nexus</h2>
+      <p id="loadingText">Cargando texturas y sistemas de renderizado…</p>
+      <div class="loading-bar"><span id="loadingProgress"></span></div>
+    </div>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

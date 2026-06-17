@@ -1,0 +1,2 @@
+Planet textures: Solar System Scope / INOVE, based on NASA imagery and elevation data, CC BY 4.0.
+Procedural Jupiter, Saturn, Neptune and cloud/bump/roughness derivatives generated for this project.

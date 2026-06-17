@@ -1,0 +1,20 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="1024" viewBox="0 0 2048 1024">
+  <defs>
+    <radialGradient id="r" cx=".38" cy=".35">
+      <stop offset="0" stop-color="#a79a8d"/>
+      <stop offset=".55" stop-color="#5d554d"/>
+      <stop offset="1" stop-color="#191817"/>
+    </radialGradient>
+    <filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="5" seed="13"/></filter>
+  </defs>
+  <rect width="2048" height="1024" fill="url(#r)"/>
+  <rect width="2048" height="1024" filter="url(#noise)" opacity=".28"/>
+  <g fill="none" stroke="#a79a8d" stroke-opacity=".38" stroke-width="5">
+    <circle cx="220" cy="230" r="70"/><circle cx="390" cy="680" r="42"/><circle cx="720" cy="320" r="95"/>
+    <circle cx="1030" cy="790" r="62"/><circle cx="1320" cy="260" r="48"/><circle cx="1640" cy="610" r="110"/>
+    <circle cx="1880" cy="380" r="76"/><circle cx="1510" cy="870" r="38"/><circle cx="900" cy="150" r="32"/>
+  </g>
+  <g fill="#191817" opacity=".2">
+    <circle cx="260" cy="255" r="42"/><circle cx="745" cy="350" r="52"/><circle cx="1670" cy="640" r="64"/>
+  </g>
+</svg>
